@@ -1,50 +1,39 @@
-# My Portfolio Website
+# Portfolio
 
-This is a personal portfolio website built using the dynamic trio of React, Tailwind CSS, and TypeScript. It showcases my skills, projects, and provides information about me.
+Personal portfolio site for Abiy Biru, built with React, TypeScript, Tailwind CSS, and Framer Motion.
 
-## Deployment
+**Live:** https://portfolio-indol-eta-21.vercel.app
 
-The live demo of this portfolio can be found at [https://ori0n.me](https://ori0n.me).
+The site is fully static: there's no backend or database. All content (projects, experience, open-source contributions) lives in [`src/data/portfolio.ts`](src/data/portfolio.ts). Edit that file and redeploy to update the site.
 
 ## Features
 
-- Responsive design for a seamless experience across devices.
-- Clean and modern UI to highlight skills and projects.
-- TypeScript for static typing and improved code quality.
-- Tailwind CSS for efficient and maintainable styling.
-- React for building a dynamic and interactive user interface.
+- Sections: profile, about, skills, experience, open source, projects
+- Light/dark mode plus Matrix and Cyberpunk themes
+- Downloadable resume (`public/resume/resume.pdf`)
+- Optional Google Analytics 4 (set `VITE_GA_TRACKING_ID`; see [ANALYTICS_SETUP.md](ANALYTICS_SETUP.md))
 
-## Installation
+## Running locally
 
-1. **Clone the repository:**
+Requires Node.js 22+.
 
-   ```bash
-   git clone https://github.com/your-username/portfolio.git
-   cd portfolio
-Install dependencies:
-    npm install
-Usage
-Run the development server:
+```bash
+git clone https://github.com/Orion777-cmd/portfolio.git
+cd portfolio
+npm install
+npm run dev
+```
 
-npm start
-    This will start the development server, and you can view your portfolio at http://localhost:3000 in your web browser.
+Build for production with `npm run build`; the output goes to `dist/`.
 
-Build for production:
+## Project structure
 
+```
+src/
+├── components/   # Header, profile, about, skills, experience, open source, projects
+├── context/      # Theme context
+├── data/         # Site content
+└── lib/          # Analytics helpers
+```
 
-    npm run build
-    This command will create a production-ready build in the build folder.
-
-##folder structure 
-my-portfolio/
-|-- public/
-|-- src/
-|   |-- components/
-|   |-- Context/
-|   |-- App.tsx
-|   |-- index.tsx
-|-- .gitignore
-|-- package.json
-|-- README.md
-|-- tsconfig.json
-|-- tailwind.config.js
+Deployed on Vercel (see `vercel.json`).

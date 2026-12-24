@@ -10,7 +10,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ["react", "react-dom"],
-          router: ["react-router-dom"],
         },
       },
     },
@@ -19,7 +18,7 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ["react", "react-dom", "react-router-dom"],
+    include: ["react", "react-dom"],
   },
   define: {
     __DEV__: JSON.stringify(process.env.NODE_ENV === "development"),

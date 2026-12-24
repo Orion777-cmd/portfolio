@@ -13,6 +13,7 @@ import { SiNestjs } from "react-icons/si";
 import { SiTailwindcss } from "react-icons/si";
 import { DiMongodb } from "react-icons/di";
 import { BiLogoPostgresql } from "react-icons/bi";
+import { SiRedis, SiDocker, SiGraphql } from "react-icons/si";
 import { useTheme } from "../context/theme.context";
 import { motion } from "framer-motion";
 import { FaCode, FaCog } from "react-icons/fa";
@@ -110,6 +111,24 @@ const Languages = () => {
       icon: BiLogoPostgresql,
       color: "text-blue-600",
       url: "https://www.postgresql.org/docs/",
+    },
+    {
+      name: "Redis",
+      icon: SiRedis,
+      color: "text-red-500",
+      url: "https://redis.io/docs/",
+    },
+    {
+      name: "GraphQL",
+      icon: SiGraphql,
+      color: "text-pink-500",
+      url: "https://graphql.org/learn/",
+    },
+    {
+      name: "Docker",
+      icon: SiDocker,
+      color: "text-blue-500",
+      url: "https://docs.docker.com/",
     },
   ];
 

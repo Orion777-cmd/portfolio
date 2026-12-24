@@ -1,109 +1,17 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { useTheme } from "../context/theme.context";
-import { supabase } from "../lib/supabase";
-import { Project } from "../lib/supabase";
+import { projects } from "../data/portfolio";
 import { motion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt, FaStar } from "react-icons/fa";
 import { trackProjectClick, trackSectionView } from "../lib/analytics";
 
 const Projects: React.FC = () => {
   const { isDark, isMatrix, isCyberpunk } = useTheme();
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  const fetchProjects = useCallback(async () => {
-    try {
-      // Check if Supabase is configured
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-      if (!supabaseUrl || !supabaseKey || supabaseUrl === "your-supabase-url") {
-        // Use mock data if Supabase is not configured
-        setProjects(getMockProjects());
-        setIsLoading(false);
-        return;
-      }
-
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .order("order_index", { ascending: true });
-
-      if (error) throw error;
-      setProjects(data || []);
-    } catch (error) {
-      console.error("Error fetching projects:", error);
-      setError("Failed to load projects");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchProjects();
-    // Track section view
     trackSectionView("Projects");
-  }, [fetchProjects]);
-
-  // Simple horizontal scroll - no automatic repositioning
-
-  const getMockProjects = (): Project[] => {
-    return [
-      {
-        id: "1",
-        title: "E-Commerce Platform",
-        description:
-          "A full-stack e-commerce solution built with React, Node.js, and PostgreSQL. Features include user authentication, payment processing, inventory management, and admin dashboard.",
-        technologies: [
-          "React",
-          "Node.js",
-          "PostgreSQL",
-          "Stripe",
-          "Tailwind CSS",
-        ],
-        github_url: "https://github.com/example/ecommerce",
-        live_url: "https://ecommerce-demo.com",
-        image_url: "",
-        featured: true,
-        category: "web",
-        order_index: 0,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      },
-      {
-        id: "2",
-        title: "Mobile Task Manager",
-        description:
-          "A cross-platform mobile app for task management with real-time synchronization, offline support, and team collaboration features.",
-        technologies: ["React Native", "Firebase", "Redux", "TypeScript"],
-        github_url: "https://github.com/example/taskmanager",
-        live_url: "",
-        image_url: "",
-        featured: true,
-        category: "mobile",
-        order_index: 1,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      },
-      {
-        id: "3",
-        title: "AI-Powered Analytics Dashboard",
-        description:
-          "A machine learning dashboard that provides insights and predictions for business metrics using advanced data visualization and AI algorithms.",
-        technologies: ["Python", "TensorFlow", "Django", "D3.js", "Docker"],
-        github_url: "https://github.com/example/ai-dashboard",
-        live_url: "https://ai-analytics.com",
-        image_url: "",
-        featured: false,
-        category: "ai",
-        order_index: 2,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      },
-    ];
-  };
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -127,46 +35,6 @@ const Projects: React.FC = () => {
       },
     },
   };
-
-  if (isLoading) {
-    return (
-      <div
-        className={`min-h-screen flex items-center justify-center font-sans ${
-          isDark ? "bg-gray-900 text-white" : "bg-white text-black"
-        }`}
-      >
-        <div className="text-center">
-          <div
-            className={`w-16 h-16 border-4 border-transparent border-t-current rounded-full animate-spin mx-auto mb-4 ${
-              isDark ? "text-white" : "text-black"
-            }`}
-          ></div>
-          <p className="text-lg font-medium">Loading projects...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div
-        className={`min-h-screen flex items-center justify-center font-sans ${
-          isDark ? "bg-gray-900 text-white" : "bg-white text-black"
-        }`}
-      >
-        <div className="text-center">
-          <div
-            className={`w-16 h-16 rounded-full mx-auto mb-4 ${
-              isDark ? "bg-red-900/20" : "bg-red-100"
-            } flex items-center justify-center`}
-          >
-            <span className="text-2xl">⚠️</span>
-          </div>
-          <p className="text-lg font-medium text-red-600">{error}</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <section

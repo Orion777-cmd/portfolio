@@ -72,14 +72,13 @@ const About = () => {
         >
           I'm a{" "}
           <span className="font-semibold text-blue-400">Software Engineer</span>{" "}
-          with a strong focus on building innovative, scalable, and
-          user-centered software solutions. Proficient in
+          from Addis Ababa building backend systems, developer tooling, and
+          full-stack web apps, mostly in
           <span className="font-semibold text-green-400">
             {" "}
-            TypeScript, Python, Go, and Flutter
+            Go, Rust, and TypeScript
           </span>
-          , I specialize in full-stack development—bringing together intuitive
-          front-end experiences and reliable back-end architectures.
+          .
         </p>
 
         <p
@@ -87,11 +86,10 @@ const About = () => {
             isDark ? "text-gray-300" : "text-gray-700"
           }`}
         >
-          With a solid foundation in problem-solving and software design, I
-          thrive in dynamic environments where collaboration and innovation
-          drive impact. My experience ranges from designing seamless user
-          interfaces to architecting systems that solve complex technical
-          challenges.
+          I've built real-time microservices for iGaming and EdTech platforms,
+          from payment and game services to WebSocket chat and live courses.
+          I hold a BSc in Software Engineering from Addis Ababa University and
+          trained in algorithms at A2SV.
         </p>
 
         <p
@@ -99,9 +97,17 @@ const About = () => {
             isDark ? "text-gray-300" : "text-gray-700"
           }`}
         >
-          Beyond work, I'm eager to contribute to open-source projects,
-          continuously refine my skills, and explore emerging technologies to
-          stay ahead of the curve.
+          I contribute to{" "}
+          <a
+            href="https://github.com/oras-project/oras"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline"
+          >
+            ORAS
+          </a>
+          , the CNCF OCI registry client, and I'm learning systems programming
+          by rebuilding tools like shells and AI coding agents from scratch.
         </p>
       </motion.div>
 

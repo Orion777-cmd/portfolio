@@ -6,7 +6,7 @@ import About from "./about.component";
 import Languages from "./languages.component";
 import Projects from "./projects.component";
 import ExperienceSection from "./experience/ExperienceSection";
-import BlogSection from "./blog/BlogSection";
+import OpenSourceSection from "./opensource/OpenSourceSection";
 
 const PortfolioHome = () => {
   const pageVariants = {
@@ -165,9 +165,9 @@ const PortfolioHome = () => {
         {/* Content Sections with Enhanced Spacing */}
         <div className="space-y-16">
           <Languages />
-          <Projects />
           <ExperienceSection />
-          <BlogSection />
+          <OpenSourceSection />
+          <Projects />
         </div>
       </motion.div>
     </div>

@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React from "react";
 import { useTheme } from "../../context/theme.context";
-import { supabase } from "../../lib/supabase";
-import { Experience } from "../../lib/supabase";
+import { experiences } from "../../data/portfolio";
 import { motion } from "framer-motion";
 import {
   FaMapMarkerAlt,
@@ -12,85 +11,6 @@ import {
 
 const ExperienceSection: React.FC = () => {
   const { isDark, isMatrix, isCyberpunk } = useTheme();
-  const [experiences, setExperiences] = useState<Experience[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchExperiences = useCallback(async () => {
-    try {
-      // Check if Supabase is configured
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-      if (!supabaseUrl || !supabaseKey || supabaseUrl === "your-supabase-url") {
-        // Use mock data if Supabase is not configured
-        setExperiences(getMockExperiences());
-        setIsLoading(false);
-        return;
-      }
-
-      const { data, error } = await supabase
-        .from("experiences")
-        .select("*")
-        .order("order_index", { ascending: true });
-
-      if (error) throw error;
-      setExperiences(data || []);
-    } catch (error) {
-      console.error("Error fetching experiences:", error);
-      setError("Failed to load experiences");
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  const getMockExperiences = (): Experience[] => {
-    return [
-      {
-        id: "1",
-        title: "Senior Full Stack Developer",
-        company: "Tech Innovations Inc.",
-        location: "San Francisco, CA",
-        start_date: "2022-01-15",
-        current: true,
-        description:
-          "Leading development of scalable web applications using React, Node.js, and cloud technologies. Mentoring junior developers and implementing best practices for code quality and performance.",
-        technologies: ["React", "Node.js", "TypeScript", "AWS", "PostgreSQL"],
-        achievements: [
-          "Led team of 5 developers on critical project delivery",
-          "Improved application performance by 40% through optimization",
-          "Implemented CI/CD pipeline reducing deployment time by 60%",
-        ],
-        order_index: 0,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      },
-      {
-        id: "2",
-        title: "Full Stack Developer",
-        company: "Digital Solutions Ltd.",
-        location: "New York, NY",
-        start_date: "2020-06-01",
-        end_date: "2021-12-31",
-        current: false,
-        description:
-          "Developed and maintained web applications for e-commerce clients. Collaborated with design teams to create responsive and user-friendly interfaces.",
-        technologies: ["JavaScript", "React", "Python", "Django", "MySQL"],
-        achievements: [
-          "Delivered 15+ client projects on time and within budget",
-          "Reduced bug reports by 30% through improved testing practices",
-          "Contributed to open-source projects with 500+ GitHub stars",
-        ],
-        order_index: 1,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      },
-    ];
-  };
-
-  useEffect(() => {
-    fetchExperiences();
-  }, [fetchExperiences]);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -137,46 +57,6 @@ const ExperienceSection: React.FC = () => {
       },
     },
   };
-
-  if (isLoading) {
-    return (
-      <div
-        className={`min-h-screen flex items-center justify-center font-sans ${
-          isDark ? "bg-gray-900 text-white" : "bg-white text-black"
-        }`}
-      >
-        <div className="text-center">
-          <div
-            className={`w-16 h-16 border-4 border-transparent border-t-current rounded-full animate-spin mx-auto mb-4 ${
-              isDark ? "text-white" : "text-black"
-            }`}
-          ></div>
-          <p className="text-lg font-medium">Loading experience...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div
-        className={`min-h-screen flex items-center justify-center font-sans ${
-          isDark ? "bg-gray-900 text-white" : "bg-white text-black"
-        }`}
-      >
-        <div className="text-center">
-          <div
-            className={`w-16 h-16 rounded-full mx-auto mb-4 ${
-              isDark ? "bg-red-900/20" : "bg-red-100"
-            } flex items-center justify-center`}
-          >
-            <span className="text-2xl">⚠️</span>
-          </div>
-          <p className="text-lg font-medium text-red-600">{error}</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <section
@@ -244,8 +124,8 @@ const ExperienceSection: React.FC = () => {
             }`}
           ></div>
           <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            My journey through the tech industry, building innovative solutions
-            and leading impactful projects.
+            Backend and full-stack roles building real-time products for
+            iGaming, EdTech, and travel companies.
           </p>
         </motion.div>
 

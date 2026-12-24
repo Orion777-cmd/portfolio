@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { MdDarkMode } from "react-icons/md";
 import { CiLight } from "react-icons/ci";
-import { FaDownload, FaCog, FaPalette } from "react-icons/fa";
+import { FaDownload, FaPalette } from "react-icons/fa";
 import { useTheme } from "../context/theme.context";
-import { useAdmin } from "../context/admin.context";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const Header = () => {
@@ -16,7 +14,6 @@ const Header = () => {
     isMatrix,
     isCyberpunk,
   } = useTheme();
-  const { isAdmin } = useAdmin();
   const [showThemeMenu, setShowThemeMenu] = useState(false);
   const themeMenuRef = useRef<HTMLDivElement>(null);
 
@@ -96,26 +93,6 @@ const Header = () => {
               <FaDownload className="text-lg group-hover:animate-bounce" />
               <span className="font-semibold tracking-wide">Resume</span>
             </motion.a>
-
-            {/* Admin Link */}
-            {isAdmin && (
-              <motion.div
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Link
-                  to="/admin"
-                  className={`group flex items-center space-x-2 px-6 py-3 rounded-2xl border-2 transition-all duration-300 ${
-                    isDark
-                      ? "bg-gradient-to-r from-gray-800 to-gray-700 border-gray-600 text-white hover:from-gray-700 hover:to-gray-600"
-                      : "bg-gradient-to-r from-gray-200 to-gray-100 border-gray-400 text-gray-900 hover:from-gray-300 hover:to-gray-200"
-                  }`}
-                >
-                  <FaCog className="text-lg group-hover:rotate-180 transition-transform duration-500" />
-                  <span className="font-semibold tracking-wide">Admin</span>
-                </Link>
-              </motion.div>
-            )}
 
             {/* Theme Selector */}
             <div className="relative" ref={themeMenuRef}>
