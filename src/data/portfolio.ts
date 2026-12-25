@@ -40,7 +40,6 @@ export const projects: Project[] = [
       "Real-time multiplayer ultimate tic-tac-toe with rooms, in-game chat, achievements, game history, and a leaderboard.",
     technologies: ["React", "TypeScript", "Supabase", "Realtime", "Vite"],
     github_url: "https://github.com/Orion777-cmd/Super-tictactoe",
-    live_url: "https://super-tictactoe-nine.vercel.app",
     featured: true,
     category: "web",
   },
